@@ -3,7 +3,7 @@
 # PART 1 #
 ##########
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.authors="borrougagnou" \
       org.opencontainers.image.source="https://github.com/borrougagnou/Firefox-GNS3" \
@@ -51,7 +51,6 @@ RUN set -ex \
     && mkdir -p /etc/apt/{sources.list.d,keyrings} \
     && echo 'deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main' >> /etc/apt/sources.list.d/mozilla.list \
     && curl 'https://packages.mozilla.org/apt/repo-signing-key.gpg' -o /etc/apt/keyrings/packages.mozilla.org.asc \
-
     ##&& cat ./armored-keys.asc | apt-key add - \
     && apt-get update \
 #

@@ -7,14 +7,28 @@ with the latest package and the latest version of Debian
 
 |      Tag       |  Debian Version  |    Firefox  Version    |
 | :---           | :---             | :---                   |
-| `latest`       | 12.9  (Bookworm) | Firefox  128.7.0esr    |
-| `bookworm`     | 12.9  (Bookworm) | Firefox  128.7.0esr    |
-| `bullseye`     | 11.11 (Bullseye) | Firefox  128.7.0esr    |
+| `latest`       | 13.8  (Trixie)   | Firefox  153.8.0esr    |
+| `trixie`       | 13.8  (Trixie)   | Firefox  153.8.0esr    |
+| `bookworm`     | 12.15 (Bookworm) | Firefox  153.8.0esr    |
+| `bullseye`     | 11.11 (Bullseye) | Firefox  140.14.0esr   |
 | `buster`       | 10.13 (Buster)   | Firefox  115.12.0esr   |
 | `stretch`      | 9.13  (Stretch)  | Firefox  91.11.0esr    |
-| `experimental` | 12.9  (Bookworm) | Firefox  Nightly 137.0 |
+| `experimental` | 13.8  (Trixie)   | Firefox  Nightly 164.0 |
 
 ## changelog:
+#### 20261205
+- Update image and Firefox version
+- Create tag `firefox-gns3:trixie`
+- Added gns3a file for `firefox-gns3:trixie` and `firefox-gns3:experiemental`
+- Fixed gns3a file for `firefox-gns3:buster` (pulled the latest instead of the buster image)
+- [latest] update from debian bookworm to debian trixie
+- [trixie/latest] Debian 13.8 | Firefox 153.8.0esr
+- [experimental] Debian 12.9 to 13.8 | Firefox Nightly 137.0a1 to 164.0a1
+- [bookworm] Debian 12.9 to 12.15 | Firefox 128.7.0esr to 153.8.0esr
+- [bullseye] I use now archive.debian.org[ ¹](https://lists.debian.org/debian-announce/2026/msg00008.html)
+- [bullseye] Firefox 128.7.0esr to 140.14.0esr
+- [buster] I use now archive.debian.org[ ¹](https://lists.debian.org/debian-devel-announce/2025/06/msg00001.html)
+
 #### 20250214
 - Update image and Firefox version
 - [bookworm/latest] Debian 12.2 to 12.9 | Firefox 128.7.0esr
@@ -75,3 +89,19 @@ don't forgot to configure static/dhcp into the menu
 # Screenshot
 Fortigate 6.x problem is now solved ! :) 
 ![screenshot-VNC](https://user-images.githubusercontent.com/10796546/97975437-6d0afa00-1dc9-11eb-8f5a-a17e3a315412.png)
+
+# Debug
+
+Some debug command to use if you want recreate an image:
+
+```bash
+sudo usermod -aG ubridge,libvirt,kvm,wireshark,docker $(whoami)
+#<reboot>
+
+cd Firefox-GNS3/docker/
+docker build -f Dockerfile-buster -t borrougagnou/firefox-gns3:buster .
+
+xhost +local:docker
+docker run --rm -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix --shm-size=2g borrougagnou/firefox-gns3:buster firefox
+```
+

@@ -3,7 +3,7 @@
 # PART 1 #
 ##########
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.authors="borrougagnou" \
       org.opencontainers.image.source="https://github.com/borrougagnou/Firefox-GNS3" \
